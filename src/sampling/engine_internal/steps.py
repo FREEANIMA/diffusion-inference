@@ -128,8 +128,9 @@ def sampling(model: MMDIT, txt2img_input: Txt2ImgInput, init_out: InitOutput, in
         elif calc == "ab2":
             x_target = ab2_step(x, v, v_prev, sigma, sigma_target, ab2_h_prev)
         elif calc == "dpmpp_2m":
-            x0_cur = x - sigma * v
-            x_target, h = dpmpp_2m(x, x0_cur, x0_prev, sigma, sigma_target, dpmpp_h_prev)
+            x_c = clamp_known(x, sigma) if clamp_known is not None else x
+            x0_cur = x_c - sigma * v
+            x_target, h = dpmpp_2m(x_c, x0_cur, x0_prev, sigma, sigma_target, dpmpp_h_prev)
 
             x0_prev, dpmpp_h_prev = (None, None) if use_noise else (x0_cur, h)
 

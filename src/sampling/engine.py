@@ -56,7 +56,7 @@ class SamplingEngine:
         return self.vae._tensor_to_pils(self.vae.decoder(z))[0]
 
 
-    def save(self, imgs, save_dir, txt2img_input=None, frames=None, full_list:list=None, layer_stats_steps=None, only_img=False, seeds=None):
+    def save(self, imgs, save_dir, txt2img_input=None, frames=None, full_list:list=None, layer_stats_steps=None, only_img=False, seeds=None, sigmas_steps=None):
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
         out_dir = os.path.join(save_dir, ts)
         os.makedirs(out_dir, exist_ok=True)
@@ -75,7 +75,8 @@ class SamplingEngine:
                     save_video(
                         os.path.join(out_dir, f"frames_{b}.mp4"),
                         frames_b,
-                        fps=16
+                        fps=16,
+                        sigmas=sigmas_steps,
                     )
 
             has_attn = bool(layer_stats_steps) and any(
@@ -150,6 +151,7 @@ class SamplingEngine:
                 full_list=full_list,
                 only_img=False,
                 seeds=init_out.seeds,
+                sigmas_steps=sigmas_steps,
             )
 
             return imgs, frames, sigmas_steps, save_dir

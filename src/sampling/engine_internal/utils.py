@@ -107,13 +107,39 @@ def merge_img(origin_img: Image.Image, crop_img: Image.Image, box, mask: Image.I
 import os
 import json
 import imageio.v2 as imageio
+from PIL import Image, ImageDraw, ImageFont
 
-def save_video(path, frames, fps=16):
+def _get_font(size: int):
+    try:
+        return ImageFont.load_default(size=size)  # Pillow >= 10.1
+    except TypeError:
+        return ImageFont.load_default()
+
+def annotate_frame(img: Image.Image, text: str) -> Image.Image:
+    """원본 해상도는 유지하고, 위에 주석 띠를 붙인다."""
+    img = img.convert("RGB")
+    W, H = img.size
+    font_size = max(14, W // 40)
+    pad = font_size // 2
+    band_h = font_size + pad * 2
+
+    canvas = Image.new("RGB", (W, H + band_h), (0, 0, 0))
+    canvas.paste(img, (0, band_h))
+
+    draw = ImageDraw.Draw(canvas)
+    draw.text((pad, pad), text, fill=(255, 255, 255), font=_get_font(font_size))
+    return canvas
+
+
+def save_video(path, frames, fps=16, sigmas=None):
     root, ext = os.path.splitext(path)
     tmp = f"{root}.tmp{ext}"
     try:
+        n = len(frames)
         with imageio.get_writer(tmp, fps=fps, codec="libx264", quality=8) as w:
-            for f in frames:
+            for i, f in enumerate(frames):
+                if sigmas is not None and i < len(sigmas):
+                    f = annotate_frame(f, f"step {i + 1}/{n}  sigma={float(sigmas[i]):.4f}")
                 w.append_data(np.asarray(f.convert("RGB")))
         os.replace(tmp, path)
 
@@ -123,7 +149,6 @@ def save_video(path, frames, fps=16):
         if os.path.exists(tmp):
             os.remove(tmp)
         raise
-
 
 def save_img(path, img, format="PNG"):
     root, ext = os.path.splitext(path)

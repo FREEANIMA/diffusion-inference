@@ -6,6 +6,7 @@ UI -> CLICK
 
 
 > ⚠️ **Caution:** This is an experimental Text-to-Image model, built to validate the training pipeline before moving on to multimodal development.
+> **This model will not receive any further updates.**
 
 ## Roadmap
 

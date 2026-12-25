@@ -5,7 +5,13 @@
 UI -> CLICK
 
 
-## Caution : This is an experimental Text-to-Image model, built to validate the training pipeline before moving on to multimodal development.
+> ⚠️ **Caution:** This is an experimental Text-to-Image model, built to validate the training pipeline before moving on to multimodal development.
+
+## Roadmap
+
+- ✅ **Step 1: Text-to-Image** (completed): early validation for the multimodal model
+- 🔄 **Step 2: Image + Text to Audio + Video** (in progress)
+- ⏳ **Step 3: Video + Audio to Action** (planned)
 
 ## Backend
 

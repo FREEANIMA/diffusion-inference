@@ -4,6 +4,9 @@
 ## UI Update
 UI -> CLICK
 
+
+## Caution : This is an experimental Text-to-Image model, built to validate the training pipeline before moving on to multimodal development.
+
 ## Backend
 
 - Migrated the backend to **FastAPI**
